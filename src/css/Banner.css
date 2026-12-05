@@ -172,8 +172,9 @@ font-size:18px;
 }
 }
 
-/* Celular: la imagen se ve completa arriba y el texto va debajo, sin
-   taparla. No hay botón "Ver productos": el banner entero es el botón. */
+/* Celular: la imagen se ve completa y el texto queda sobre ella, pegado
+   abajo (con degradado oscuro) para no tapar lo importante. No hay botón
+   "Ver productos": el banner entero es el botón. */
 @media(max-width:768px){
 .banner-slider{
 height:auto;
@@ -185,50 +186,55 @@ height:auto;
 }
 
 .banner-slide-link{
-display:flex;
-flex-direction:column;
+display:block;
 height:auto;
 }
 
 .banner-slide img{
 width:100%;
-height:auto;
+height:54vw;
+min-height:200px;
+max-height:340px;
 object-fit:cover;
+object-position:center;
 }
 
 .banner-slide::before{
-display:none;
+background:linear-gradient(0deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.55) 25%, rgba(0,0,0,0) 52%);
 }
 
 .banner-text{
-position:static;
+position:absolute;
+top:auto;
+bottom:0;
+left:0;
+right:0;
 transform:none;
 max-width:none;
-padding:14px 18px 38px;
-background:#050505;
+padding:0 18px 30px;
+background:none;
 }
 
 .banner-text h1{
-font-size:22px;
+font-size:20px;
 line-height:1.2;
-margin-bottom:6px;
-text-shadow:none;
+margin-bottom:4px;
+text-shadow:0 2px 6px rgba(0,0,0,.6);
 }
 
 .banner-text p{
-font-size:14px;
-line-height:1.4;
-color:#d9d9d9;
-text-shadow:none;
+font-size:13px;
+line-height:1.35;
+color:#f0f0f0;
+text-shadow:0 1px 4px rgba(0,0,0,.6);
 }
 
 .banner-cta{
 display:none;
 }
 
-/* Flechas centradas sobre la imagen (no sobre el texto) */
 .banner-btn{
-top:calc(50vw * .31);
+top:38%;
 width:34px;
 height:34px;
 font-size:16px;
@@ -238,7 +244,7 @@ font-size:16px;
 .right{ right:8px; }
 
 .dots{
-bottom:14px;
+bottom:10px;
 }
 }
 
