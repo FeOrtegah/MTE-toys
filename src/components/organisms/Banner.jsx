@@ -121,6 +121,9 @@ function Banner() {
     setBanners((prev) => [...prev, nuevo]);
   }
 
+  // Banner completo como enlace (el admin lo ve como div para poder editarlo)
+  const ContenedorBanner = isAdmin ? "div" : Link;
+
   return (
     <section className="banner-slider">
       <div
@@ -153,23 +156,31 @@ function Banner() {
               }
               onEditingChange={setPausado}
             >
-              <img
-                src={banner.imagen}
-                alt={banner.titulo}
-              />
+              {/* Todo el banner es el enlace. Al admin se le muestra
+                  sin enlace para que pueda editarlo sin navegar. */}
+              <ContenedorBanner
+                className="banner-slide-link"
+                {...(isAdmin
+                  ? {}
+                  : {
+                      to:
+                        banner.link || "/productos",
+                    })}
+              >
+                <img
+                  src={banner.imagen}
+                  alt={banner.titulo}
+                />
 
-              <div className="banner-text">
-                <h1>{banner.titulo}</h1>
-                <p>{banner.subtitulo}</p>
+                <div className="banner-text">
+                  <h1>{banner.titulo}</h1>
+                  <p>{banner.subtitulo}</p>
 
-                <Link
-                  to={
-                    banner.link || "/productos"
-                  }
-                >
-                  Ver productos
-                </Link>
-              </div>
+                  <span className="banner-cta">
+                    Ver productos
+                  </span>
+                </div>
+              </ContenedorBanner>
             </EditableCard>
           </div>
         ))}
